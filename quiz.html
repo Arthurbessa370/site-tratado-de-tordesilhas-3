@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Tratado de Tordesilhas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ======= ESTILOS DO TEMA PRINCIPAL E HEADER ======= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      /* Fundo Gradiente Animado */
+      background: linear-gradient(135deg, #002B5B, #004AAD, #6A5ACD, #B57EDC);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Centraliza horizontalmente */
+      padding-bottom: 20px; /* Garante espaço no final da página */
+    }
+    
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Estilo do Cabeçalho Fixo (Header) */
+    header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(12px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 100;
+        transition: all 0.4s ease;
+    }
+
+    header h2 {
+        color: #ffea00;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 500;
+        font-size: 1rem;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0%;
+        height: 2px;
+        background: #ffea00;
+        transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+        color: #ffea00;
+    }
+
+    nav ul li a:hover::after {
+        width: 100%;
+    }
+    
+    /* Estilo do Main para afastar o conteúdo do header */
+    main {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 100px; /* Afasta o conteúdo do header fixo */
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: #ffea00; /* Destaque amarelo do cabeçalho */
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.5em;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ======= ESTILOS ESPECÍFICOS DO QUIZ (Com Tema) ======= */
+
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.15); /* Fundo semi-transparente do painel principal */
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      color: #fff; /* Cor da pergunta */
+    }
+
+    .image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Botão de opção - usa o azul de destaque do tema */
+    button.option {
+      background-color: #0077cc; /* Azul escuro principal */
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    button.option:hover:not(:disabled) {
+      background-color: #0095ff; /* Azul mais claro ao passar o mouse */
+      transform: scale(1.02);
+    }
+
+    /* Cores de feedback (Acerto/Erro) */
+    button.option.correct {
+      background-color: #4caf50 !important; /* Verde */
+      color: #fff;
+    }
+
+    button.option.wrong {
+      background-color: #e63946 !important; /* Vermelho */
+      color: #fff;
+    }
+
+    /* Botão Próxima Pergunta - usa um tom escuro/primário */
+    #next {
+      margin-top: 20px;
+      background-color: #004AAD; /* Azul marinho do gradiente */
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #next:hover {
+      background-color: #002B5B; /* Azul mais escuro ao passar o mouse */
+      transform: scale(1.03);
+    }
+    
+    #result {
+      font-size: 1.3em;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ffea00; /* Destaque amarelo para o resultado */
+    }
+
+    /* Estilo do botão Tentar Novamente */
+    #retry {
+      background-color: #6A5ACD; /* Roxo do gradiente */
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    #retry:hover {
+        background-color: #4B3EAA;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* RESPONSIVIDADE */
+    @media (max-width: 700px) {
+        header {
+            flex-direction: column;
+            gap: 12px;
+            padding: 15px 25px;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        main {
+            margin-top: 120px; /* Ajusta a margem superior para o header maior em mobile */
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .quiz-container {
+            padding: 20px;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+      <h2>História Mundial</h2>
+      <nav>
+          <ul>
+              <li><a href="./index.html">Início</a></li>
+              <li><a href="./Sobre.html">Sobre</a></li>
+              <li><a href="./Acordo.html">Acordo</a></li>
+              <li><a href="./quiz.html" style="color:#ffea00;">Quiz</a></li> </ul>
+      </nav>
+  </header>
+
+  <main>
+    <h1>Quiz: Tratado de Tordesilhas </h1>
+
+    <div class="quiz-container">
+      <div id="quiz"></div>
+      <button id="next">Próxima Pergunta</button>
+      <div id="result"></div>
+    </div>
+  </main>
+
+
+  <script>
+    const perguntas = [
+      {
+        pergunta: "Em que ano foi assinado o Tratado de Tordesilhas?",
+        opcoes: ["1492", "1494", "1500", "1512"],
+        resposta: "1494",
+        imagem: "https://upload.wikimedia.org/wikipedia/commons/1/15/Treaty_of_Tordesilhas_Line_of_Demarcation.png"
+      },
+      {
+        pergunta: "Quais países participaram do tratado?",
+        opcoes: ["Portugal e Espanha", "França e Inglaterra", "Espanha e Itália", "Portugal e Holanda"],
+        resposta: "Portugal e Espanha",
+        imagem: "https://upload.wikimedia.org/wikipedia/commons/4/43/Flag_of_Portugal_%281830%29.svg"
+      },
+      {
+        pergunta: "O tratado dividia as terras a quantas léguas de Cabo Verde?",
+        opcoes: ["270 léguas", "370 léguas", "470 léguas", "570 léguas"],
+        resposta: "370 léguas",
+        imagem: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Tordesillas_map.png"
+      },
+      {
+        pergunta: "Qual era o objetivo principal do tratado?",
+        opcoes: ["Evitar guerras entre Portugal e Espanha", "Dividir a América igualmente entre todos os países", "Conquistar a Ásia", "Colonizar a África"],
+        resposta: "Evitar guerras entre Portugal e Espanha",
+        imagem: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Mapa_mundi_1492.jpeg"
+      },
+      {
+        pergunta: "Qual Papa influenciou a criação do tratado?",
+        opcoes: ["Papa João Paulo II", "Papa Alexandre VI", "Papa Bento XVI", "Papa Inocêncio III"],
+        resposta: "Papa Alexandre VI",
+        imagem: "https://upload.wikimedia.org/wikipedia/commons/a/a1/Pope_Alexander_VI.jpg"
+      }
+    ];
+
+    let perguntasAleatorias = [];
+    let indice = 0;
+    let pontuacao = 0;
+
+    const quiz = document.getElementById("quiz");
+    const botaoNext = document.getElementById("next");
+    const resultado = document.getElementById("result");
+
+    function embaralhar(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function iniciarQuiz() {
+      perguntasAleatorias = embaralhar([...perguntas]);
+      indice = 0;
+      pontuacao = 0;
+      resultado.textContent = "";
+      botaoNext.textContent = "Próxima Pergunta";
+      quiz.style.display = "block";
+      botaoNext.style.display = "block";
+      mostrarPergunta();
+    }
+
+    function mostrarPergunta() {
+      const q = perguntasAleatorias[indice];
+      quiz.innerHTML = `
+        <div class="question">${q.pergunta}</div>
+        
+        <div class="options">
+          ${embaralhar(q.opcoes).map(op => `<button class="option">${op}</button>`).join("")}
+        </div>
+      `;
+      document.querySelectorAll(".option").forEach(botao => {
+        botao.addEventListener("click", (e) => {
+          const escolhido = e.target.textContent;
+          if (escolhido === q.resposta) {
+            pontuacao++;
+            e.target.classList.add("correct");
+          } else {
+            e.target.classList.add("wrong");
+            document.querySelectorAll(".option").forEach(btn => {
+                if(btn.textContent === q.resposta) {
+                    btn.classList.add("correct");
+                }
+            });
+          }
+          document.querySelectorAll(".option").forEach(btn => btn.disabled = true);
+        });
+      });
+    }
+
+    botaoNext.addEventListener("click", () => {
+      indice++;
+      if (indice < perguntasAleatorias.length) {
+        mostrarPergunta();
+      } else {
+        mostrarResultado();
+      }
+    });
+
+    function mostrarResultado() {
+      quiz.style.display = "none";
+      botaoNext.style.display = "none";
+      let mensagem = "";
+      if (pontuacao === perguntas.length) {
+        mensagem = " Parabns! Você é um verdadeiro navegador!";
+      } else if (pontuacao >= 3) {
+        mensagem = " Muito bem! Você entende bastante sobre o Tratado!";
+      } else {
+        mensagem = " Parece que você se perdeu no mar das navegações...";
+      }
+      resultado.innerHTML = `
+        <p>Você acertou <strong>${pontuacao}</strong> de <strong>${perguntas.length}</strong> perguntas.</p>
+        <p>${mensagem}</p>
+        <button id="retry">Tentar novamente</button>
+      `;
+      document.getElementById("retry").addEventListener("click", iniciarQuiz);
+    }
+
+    iniciarQuiz();
+  </script>
+</body>
+</html>

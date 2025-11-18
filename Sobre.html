@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | Tratado de Tordesilhas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="icone.png" type="image/png">
+    <style>
+        /* [Seu CSS de Sobre.html] */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #002B5B, #004AAD, #6A5ACD, #B57EDC);
+            background-size: 400% 400%;
+            animation: bgMove 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header {
+            width: 100%; position: fixed; top: 0; left: 0;
+            background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(12px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        header h2 { color: #ffea00; font-size: 1.5rem; font-weight: 600; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul li a {
+            text-decoration: none; color: #fff; font-weight: 500;
+            position: relative; transition: color 0.3s ease;
+        }
+        nav ul li a::after {
+            content: ""; position: absolute; left: 0; bottom: -5px;
+            width: 0%; height: 2px; background: #ffea00;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover { color: #ffea00; }
+        nav ul li a:hover::after { width: 100%; }
+        main {
+            margin: 140px auto 60px; max-width: 850px;
+            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+            border-radius: 15px; padding: 60px 70px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            text-align: center; animation: fadeIn 1.5s ease forwards; opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 2.4rem; color: #fff;
+            margin-bottom: 25px; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        .descricao {
+            font-size: 1.1rem; line-height: 1.8; text-align: justify;
+            margin-bottom: 45px; 
+            color: #f8f8f8;
+        }
+        .descricao strong { color: #ffea00; }
+        a.voltar {
+            display: inline-block; margin-top: 25px;
+            text-decoration: none; color: #fff;
+            background: linear-gradient(135deg, #00b7ff, #0077cc);
+            padding: 10px 25px; border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,119,204,0.4);
+        }
+        a.voltar:hover {
+            background: linear-gradient(135deg, #0095ff, #005fa3);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,119,204,0.5);
+        }
+        footer {
+            text-align: center; padding: 30px;
+            color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;
+        }
+        @media (max-width: 700px) {
+            header { flex-direction: column; gap: 10px; padding: 15px 25px; }
+            nav ul { flex-direction: column; gap: 10px; }
+            main { padding: 35px 25px; margin: 120px 15px 50px; }
+            h1 { font-size: 2rem; } .descricao { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h2>História Mundial</h2>
+    <nav>
+        <ul>
+            <li><a href="./index.html">Início</a></li>
+            <li><a href="./Sobre.html" style="color:#ffea00;">Sobre</a></li>
+            <li><a href="./Acordo.html">Acordo</a></li>
+            <li><a href="./quiz.html">Quiz</a></li> </ul>
+    </nav>
+</header>
+<main>
+    <h1>Sobre o Tratado de Tordesilhas</h1>
+
+    <section class="descricao">
+        <h2>📜 O que foi o Tratado?</h2>
+        <p>
+            Assinado em <strong>7 de junho de 1494</strong>, o <strong>Tratado de Tordesilhas</strong> foi um acordo entre <strong>Portugal</strong> e <strong>Espanha</strong>,
+            com mediação do <strong>Papa Alexandre VI</strong>. Seu objetivo era evitar conflitos durante as <strong>Grandes Navegações</strong>,
+            dividindo as terras recém-descobertas por uma <strong>linha imaginária</strong> no Oceano Atlântico.
+        </p>
+    </section>
+
+    <section class="descricao">
+        <h2>🧭 Como funcionava a divisão?</h2>
+        <p>
+            A linha foi traçada a <strong>370 léguas a oeste das ilhas de Cabo Verde</strong>. As terras a <strong>leste</strong> seriam de Portugal,
+            e as a <strong>oeste</strong>, da Espanha. Essa divisão permitiu que o território que viria a ser o <strong>Brasil</strong> ficasse sob domínio português.
+        </p>
+    </section>
+
+    <section class="descricao">
+        <h2>🌍 Impacto na América do Sul</h2>
+        <p>
+            O tratado influenciou diretamente a formação dos países sul-americanos. Enquanto o <strong>Brasil fala português</strong>,
+            a maioria dos países vizinhos adotou o <strong>espanhol</strong> como língua oficial. Essa divisão moldou culturas, fronteiras e identidades.
+        </p>
+    </section>
+
+    <section class="descricao">
+        <h2>🔍 Curiosidades Históricas</h2>
+        <ul style="text-align: left; padding-left: 20px; line-height: 1.8;">
+            <li>🗺️ Os mapas da época eram imprecisos, o que gerava disputas sobre a localização exata da linha.</li>
+            <li>⚓ O Brasil foi “descoberto” por <strong>Pedro Álvares Cabral</strong> em 1500, já dentro da área portuguesa.</li>
+            <li>📐 O tratado foi revisado diversas vezes conforme as explorações avançavam.</li>
+        </ul>
+    </section>
+
+    <section class="descricao">
+        <h2>🏛️ Legado Cultural</h2>
+        <p>
+            O Tratado de Tordesilhas deixou marcas profundas que ainda são visíveis hoje. A divisão linguística entre <strong>português</strong> e <strong>espanhol</strong>
+            na América Latina é uma das heranças mais evidentes desse acordo. Ele também influenciou a geopolítica, a religião e os modelos de colonização.
+        </p>
+    </section>
+
+    <a href="./index.html" class="voltar">← Voltar à Página Inicial</a>
+</main>
+
+
+<footer>© 2025 História Mundial</footer>
+</body>
+</html>

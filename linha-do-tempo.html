@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linha do Tempo | Tratado de Tordesilhas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="icone.png" type="image/png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #002B5B, #004AAD, #6A5ACD, #B57EDC);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 100;
+    }
+
+    header h2 {
+      color: #ffea00;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a:hover {
+      color: #ffea00;
+    }
+
+    main {
+      margin-top: 130px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 60px 70px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    main h1 {
+      font-size: 2.4rem;
+      color: #ffea00;
+      margin-bottom: 30px;
+      text-shadow: 0 0 12px rgba(255, 234, 0, 0.6);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffea00, transparent);
+      opacity: 0.7;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 25px 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .timeline-item img {
+      width: 240px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 234, 0, 0.3);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    }
+
+    .timeline-text {
+      flex: 1;
+      text-align: left;
+    }
+
+    .timeline-text h3 {
+      color: #ffea00;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .timeline-text p {
+      color: #f2f2f2;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .right {
+      flex-direction: row-reverse;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before { display: none; }
+      .timeline-item { flex-direction: column; text-align: center; }
+      .timeline-item img { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>História Mundial</h2>
+    <nav>
+      <ul>
+        <li><a href="./index.html">Início</a></li>
+        <li><a href="./Sobre.html">Sobre</a></li>
+        <li><a href="./Acordo.html">Acordo</a></li>
+        <li><a href="./linha-do-tempo.html" style="color:#ffea00;">Linha do Tempo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Linha do Tempo do Tratado de Tordesilhas</h1>
+
+    <div class="timeline">
+
+      <div class="timeline-item left">
+        <img src="assets/images/carta-navegacao.jpg" alt="Carta de navegação">
+        <div class="timeline-text">
+          <h3>1493 – Bula Inter Coetera</h3>
+          <p>O Papa Alexandre VI emite a bula que define uma linha imaginária a 100 léguas a oeste de Cabo Verde, dividindo as novas terras entre Espanha e Portugal.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <img src="assets/images/mapa-tordesilhas.jpg" alt="Mapa do Tratado de Tordesilhas">
+        <div class="timeline-text">
+          <h3>1494 – Tratado de Tordesilhas</h3>
+          <p>Portugal e Espanha assinam o tratado, movendo a linha divisória para 370 léguas a oeste, garantindo o território que viria a ser o Brasil.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <img src="assets/images/antigo-mapa.jpg" alt="Antigo mapa do Brasil colonial">
+        <div class="timeline-text">
+          <h3>1500 – Descobrimento do Brasil</h3>
+          <p>Com a chegada de Pedro Álvares Cabral, as terras a leste da linha são incorporadas ao domínio português, consolidando a importância do tratado.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>© 2025 História Mundial</footer>
+</body>
+</html>
